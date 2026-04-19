@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能手表市场调研报告 2025-2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 50%, var(--bg-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -100px;
+            animation: pulse 4s ease-in-out infinite 2s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero .meta {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .stat-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .stat-card .change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .stat-card .change.up {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .stat-card .change.down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* Section */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 350px;
+        }
+
+        /* Brand Cards */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .brand-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .brand-card.huawei::before { background: linear-gradient(90deg, #cf0a2c, #8b0000); }
+        .brand-card.apple::before { background: linear-gradient(90deg, #333, #666); }
+        .brand-card.xiaomi::before { background: linear-gradient(90deg, #ff6b00, #ff9500); }
+        .brand-card.samsung::before { background: linear-gradient(90deg, #1428a0, #3d58ab); }
+
+        .brand-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .brand-share {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .brand-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .brand-trend.up { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .brand-trend.down { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .brand-trend.stable { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+
+        /* Price Distribution */
+        .price-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .price-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .price-label {
+            width: 120px;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .price-bar-container {
+            flex: 1;
+            height: 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .price-bar {
+            height: 100%;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: width 1s ease;
+        }
+
+        .price-bar.高端 { background: linear-gradient(90deg, #8b5cf6, #a78bfa); width: 27.4%; }
+        .price-bar.中高端 { background: linear-gradient(90deg, #3b82f6, #60a5fa); width: 35%; }
+        .price-bar.中端 { background: linear-gradient(90deg, #10b981, #34d399); width: 23.1%; }
+        .price-bar.入门 { background: linear-gradient(90deg, #6b7280, #9ca3af); width: 14.5%; }
+
+        /* Tech Trends */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .tech-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .tech-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-desc {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Consumer Insights */
+        .consumer-chart {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .factor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .factor-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .factor-rank {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .factor-info {
+            flex: 1;
+        }
+
+        .factor-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .factor-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .factor-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .factor-value {
+            width: 60px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Sources */
+        .sources-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .source-item {
+            background: var(--bg-card);
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .source-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .chart-container { height: 280px; }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-content {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Key Metrics */
+        .key-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .metric-box {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">📊 市场调研报告</span>
+            <h1>智能手表市场调研报告</h1>
+            <p class="subtitle">2025-2026年全球与中国市场深度分析</p>
+            <div class="meta">
+                <div class="meta-item">
+                    <span>📅</span>
+                    <span>数据采集：2026-04-19</span>
+                </div>
+                <div class="meta-item">
+                    <span>📈</span>
+                    <span>数据范围：近18个月</span>
+                </div>
+                <div class="meta-item">
+                    <span>🏢</span>
+                    <span>数据来源：Counterpoint / IDC / 艾瑞咨询</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Stats -->
+    <section class="stats-grid fade-in">
+        <div class="stat-card">
+            <div class="icon" style="background: rgba(37, 99, 235, 0.1);">🌍</div>
+            <div class="value" style="color: #3b82f6;">484亿</div>
+            <div class="label">全球市场规模（美元）</div>
+            <div class="change up">📈 +7% 同比增长</div>
+        </div>
+        <div class="stat-card">
+            <div class="icon" style="background: rgba(16, 185, 129, 0.1);">🇨🇳</div>
+            <div class="value" style="color: #10b981;">7390万</div>
+            <div class="label">中国腕戴设备出货量（台）</div>
+            <div class="change up">🚀 +20.8% 同比大增</div>
+        </div>
+        <div class="stat-card">
+            <div class="icon" style="background: rgba(124, 58, 237, 0.1);">⌚</div>
+            <div class="value" style="color: #8b5cf6;">2.301亿</div>
+            <div class="label">全球智能手表出货量</div>
+            <div class="change up">📈 市场强劲反弹</div>
+        </div>
+        <div class="stat-card">
+            <div class="icon" style="background: rgba(239, 68, 68, 0.1);">💰</div>
+            <div class="value" style="color: #ef4444;">380亿</div>
+            <div class="label">健康监测类市场规模（人民币）</div>
+            <div class="change up">🏥 +27.3% 细分领涨</div>
+        </div>
+    </section>
+
+    <!-- Market Overview -->
+    <section class="section fade-in">
+        <h2 class="section-title">市场概述</h2>
+        <p class="section-subtitle">全球智能手表市场在2024年首次下滑后，2025年迎来强劲复苏</p>
+        
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="chart-title">📊 全球市场规模增长趋势</h3>
+                <div id="marketSizeChart" class="chart-container"></div>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">🏢 品牌全球市场份额（2024-2025）</h3>
+                <div id="brandShareChart" class="chart-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Analysis -->
+    <section class="section fade-in">
+        <h2 class="section-title">品牌竞争格局</h2>
+        <p class="section-subtitle">华为首次超越苹果登顶全球榜首，国产品牌强势崛起</p>
+        
+        <div class="brand-grid">
+            <div class="brand-card huawei">
+                <div class="brand-header">
+                    <div>
+                        <div class="brand-name">华为 HUAWEI</div>
+                        <div class="brand-share" style="color: #cf0a2c;">#1</div>
+                    </div>
+                </div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                    全球Q2首超苹果登顶 | 中国市场42%份额
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">全球份额</div>
+                        <div style="font-weight: 600;">~13%</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">同比增长</div>
+                        <div style="font-weight: 600; color: var(--success);">+35%</div>
+                    </div>
+                </div>
+                <span class="brand-trend up">🚀 强劲增长</span>
+            </div>
+
+            <div class="brand-card apple">
+                <div class="brand-header">
+                    <div>
+                        <div class="brand-name">苹果 Apple</div>
+                        <div class="brand-share" style="color: #666;">~22%</div>
+                    </div>
+                </div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                    2025年终结七季度下滑 | 高端市场地位稳固
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">全球份额(2024)</div>
+                        <div style="font-weight: 600;">~22%</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">趋势</div>
+                        <div style="font-weight: 600; color: var(--warning);">面临挑战</div>
+                    </div>
+                </div>
+                <span class="brand-trend stable">⚖️ 稳中有降</span>
+            </div>
+
+            <div class="brand-card xiaomi">
+                <div class="brand-header">
+                    <div>
+                        <div class="brand-name">小米 Xiaomi</div>
+                        <div class="brand-share" style="color: #ff6b00;">#4</div>
+                    </div>
+                </div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                    全球第四 | 中国销量前十占多席 | 成功反超三星
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">全球份额</div>
+                        <div style="font-weight: 600;">~8%</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">同比增长</div>
+                        <div style="font-weight: 600; color: var(--success);">+135%</div>
+                    </div>
+                </div>
+                <span class="brand-trend up">🔥 增长迅猛</span>
+            </div>
+
+            <div class="brand-card samsung">
+                <div class="brand-header">
+                    <div>
+                        <div class="brand-name">三星 Samsung</div>
+                        <div class="brand-share" style="color: #1428a0;">~9%</div>
+                    </div>
+                </div>
+                <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">
+                    全球份额持续萎缩 | 面临国产品牌挤压
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">全球份额</div>
+                        <div style="font-weight: 600;">~9%</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">趋势</div>
+                        <div style="font-weight: 600; color: var(--danger);">持续下滑</div>
+                    </div>
+                </div>
+                <span class="brand-trend down">📉 份额萎缩</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Distribution -->
+    <section class="section fade-in">
+        <h2 class="section-title">价格区间分布</h2>
+        <p class="section-subtitle">中高端市场崛起，2000元以上高端占比27.4%</p>
+        
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="chart-title">💰 中国智能手表价格段占比</h3>
+                <div id="pricePieChart" class="chart-container"></div>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">📊 价格区间销量分布</h3>
+                <div class="price-bars">
+                    <div class="price-item">
+                        <div class="price-label">2000元+ 高端</div>
+                        <div class="price-bar-container">
+                            <div class="price-bar 高端">27.4%</div>
+                        </div>
+                    </div>
+                    <div class="price-item">
+                        <div class="price-label">1000-2000元</div>
+                        <div class="price-bar-container">
+                            <div class="price-bar 中高端">~35%</div>
+                        </div>
+                    </div>
+                    <div class="price-item">
+                        <div class="price-label">500-1000元 中端</div>
+                        <div class="price-bar-container">
+                            <div class="price-bar 中端">23.1%</div>
+                        </div>
+                    </div>
+                    <div class="price-item">
+                        <div class="price-label">500元以下 入门</div>
+                        <div class="price-bar-container">
+                            <div class="price-bar 入门">份额腰斩</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-metrics">
+                    <div class="metric-box">
+                        <div class="metric-value">47.77%</div>
+                        <div class="metric-label">消费者最关注价格</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">1513元</div>
+                        <div class="metric-label">平均售价(同比+5%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth Trends -->
+    <section class="section fade-in">
+        <h2 class="section-title">增长趋势分析</h2>
+        <p class="section-subtitle">从高速增长到调整再到复苏的完整市场周期</p>
+        
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="chart-title">📈 中国市场增长轨迹</h3>
+                <div id="growthChart" class="chart-container"></div>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">⏱️ 市场发展时间线</h3>
+                <div class="timeline" style="padding-top: 1rem;">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020-2023</div>
+                        <div class="timeline-content">高速增长期，年均增长率保持两位数</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-content">首次调整，同比下降7%，宏观经济影响</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">复苏反弹，同比增长7%，出货量2.301亿台</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2026-2035</div>
+                        <div class="timeline-content">预计保持稳健增长，CAGR约8.67%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consumer Insights -->
+    <section class="section fade-in">
+        <h2 class="section-title">消费者洞察</h2>
+        <p class="section-subtitle">88.4%的中国消费者有智能手表购买需求</p>
+        
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="chart-title">🎯 购买决策因素排名</h3>
+                <div id="factorChart" class="chart-container"></div>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">👥 目标用户群体</h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="factor-item" style="background: var(--bg-card); padding: 1rem; border-radius: 0.75rem;">
+                        <div class="factor-rank">1</div>
+                        <div class="factor-info">
+                            <div class="factor-name">18-35岁 主流群体</div>
+                            <div style="color: var(--text-secondary); font-size: 0.75rem;">注重时尚、运动、社交功能</div>
+                        </div>
+                    </div>
+                    <div class="factor-item" style="background: var(--bg-card); padding: 1rem; border-radius: 0.75rem;">
+                        <div class="factor-rank">2</div>
+                        <div class="factor-info">
+                            <div class="factor-name">35-50岁 健康需求</div>
+                            <div style="color: var(--text-secondary); font-size: 0.75rem;">关注血压、心率等健康指标</div>
+                        </div>
+                    </div>
+                    <div class="factor-item" style="background: var(--bg-card); padding: 1rem; border-radius: 0.75rem;">
+                        <div class="factor-rank">3</div>
+                        <div class="factor-info">
+                            <div class="factor-name">50岁+ 医疗级监测</div>
+                            <div style="color: var(--text-secondary); font-size: 0.75rem;">紧急求助功能关注度高</div>
+                        </div>
+                    </div>
+                    <div class="factor-item" style="background: var(--bg-card); padding: 1rem; border-radius: 0.75rem;">
+                        <div class="factor-rank">👶</div>
+                        <div class="factor-info">
+                            <div class="factor-name">儿童群体</div>
+                            <div style="color: var(--text-secondary); font-size: 0.75rem;">安全监控、定位功能为核心需求</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Trends -->
+    <section class="section fade-in">
+        <h2 class="section-title">技术趋势</h2>
+        <p class="section-subtitle">健康监测向医疗级精准化演进，AI成为核心驱动力</p>
+        
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">🩺</div>
+                <div class="tech-title">健康监测医疗级化</div>
+                <div class="tech-desc">血压、心电、血氧监测成为中高端产品标配，向医疗级精准化演进</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🤖</div>
+                <div class="tech-title">AI疾病预测预警</div>
+                <div class="tech-desc">HRV分析、房颤识别、睡眠呼吸暂停检测等AI健康管理能力</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">💉</div>
+                <div class="tech-title">无创血糖监测</div>
+                <div class="tech-desc">被视为健康监测"圣杯"，光学传感器+AI算法估算成为新方向</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🔋</div>
+                <div class="tech-title">续航技术突破</div>
+                <div class="tech-desc">低功耗芯片、太阳能充电，7-21天超长续航成为产品竞争焦点</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🏠</div>
+                <div class="tech-title">生态协同整合</div>
+                <div class="tech-desc">与智能家居深度联动，数字钥匙与汽车整合，健康App数据同步</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">📱</div>
+                <div class="tech-title">形态创新探索</div>
+                <div class="tech-desc">柔性显示屏、轻量化设计、钛金属与蓝宝石材质升级</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Outlook -->
+    <section class="section fade-in">
+        <h2 class="section-title">发展展望</h2>
+        <p class="section-subtitle">预计2035年全球市场规模接近1000亿美元</p>
+        
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="chart-title">🔮 市场规模预测（2025-2035）</h3>
+                <div id="forecastChart" class="chart-container"></div>
+            </div>
+            <div class="chart-card">
+                <h3 class="chart-title">🎯 关键预测指标</h3>
+                <div class="key-metrics" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="metric-box">
+                        <div class="metric-value">6.954亿</div>
+                        <div class="metric-label">2030年全球出货量(台)</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">975亿</div>
+                        <div class="metric-label">2035年全球市场规模($)</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">8.67%</div>
+                        <div class="metric-label">复合增长率CAGR</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">15%+</div>
+                        <div class="metric-label">中国未来增速预测</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Sources -->
+    <section class="section fade-in">
+        <h2 class="section-title">数据来源</h2>
+        <p class="section-subtitle">本报告数据来源于以下权威市场研究机构</p>
+        
+        <div class="sources-list">
+            <div class="source-item">
+                <div class="source-icon">🌐</div>
+                <span>Counterpoint Research - 2024-2025全球智能手表出货量追踪报告</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🌐</div>
+                <span>IDC - 2025中国腕戴设备市场数据报告</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🌐</div>
+                <span>Global Market Insights - 智能手表市场分析报告</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🇨🇳</div>
+                <span>艾瑞咨询 - 2024年中国智能穿戴设备消费报告</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🇨🇳</div>
+                <span>艾媒咨询 - 2025年中国智能手表市场发展状况调查</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🇨🇳</div>
+                <span>华信人咨询 - 2025年中国智能手表消费者洞察报告</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🇨🇳</div>
+                <span>洛图科技(RUNTO) - 中国成人智能手表价格段数据</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🇨🇳</div>
+                <span>中商产业研究院 - 2025-2030年中国智能手表产业前景预测</span>
+            </div>
+            <div class="source-item">
+                <div class="source-icon">🌐</div>
+                <span>Fortune Business Insights - 智能手表市场规模与增长预测</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>📊 智能手表市场调研报告 | 数据采集时间：2026-04-19 | 聚焦周期：2025.10 - 2026.04</p>
+    </footer>
+
+    <script>
+        // Initialize charts when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Market Size Chart
+            var marketSizeChart = echarts.init(document.getElementById('marketSizeChart'));
+            marketSizeChart.setOption({
+                tooltip: { trigger: 'axis' },
+                legend: { data: ['市场规模(亿美元)', '同比增长(%)'], textStyle: { color: '#94a3b8' } },
+                grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: ['2024', '2025', '2026预测', '2030预测', '2035预测'],
+                    axisLine: { lineStyle: { color: '#334155' } },
+                    axisLabel: { color: '#94a3b8' }
+                },
+                yAxis: [
+                    { type: 'value', name: '市场规模', axisLine: { lineStyle: { color: '#334155' } }, axisLabel: { color: '#94a3b8', formatter: '{value}亿' }, splitLine: { lineStyle: { color: '#1e293b' } } },
+                    { type: 'value', name: '增长率', axisLine: { lineStyle: { color: '#334155' } }, axisLabel: { color: '#94a3b8', formatter: '{value}%' }, splitLine: { show: false } }
+                ],
+                series: [
+                    { name: '市场规模(亿美元)', type: 'bar', data: [390.9, 484, 518, 720, 975.1], itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#3b82f6' }, { offset: 1, color: '#2563eb' }]) }, barWidth: '40%' },
+                    { name: '同比增长(%)', type: 'line', yAxisIndex: 1, data: [-7, 7, 7, 8, 6], itemStyle: { color: '#10b981' }, lineStyle: { width: 3 }, symbol: 'circle', symbolSize: 8 }
+                ]
+            });
+
+            // Brand Share Chart
+            var brandShareChart = echarts.init(document.getElementById('brandShareChart'));
+            brandShareChart.setOption({
+                tooltip: { trigger: 'item', formatter: '{b}: {c}% ({d}%)' },
+                legend: { orient: 'vertical', right: '5%', top: 'center', textStyle: { color: '#94a3b8' } },
+                series: [{
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    center: ['40%', '50%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: { borderRadius: 10, borderColor: '#0f172a', borderWidth: 2 },
+                    label: { show: false, position: 'center' },
+                    emphasis: { label: { show: true, fontSize: 18, fontWeight: 'bold', color: '#fff' } },
+                    labelLine: { show: false },
+                    data: [
+                        { value: 22, name: '苹果 22%', itemStyle: { color: '#666' } },
+                        { value: 13, name: '华为 13%', itemStyle: { color: '#cf0a2c' } },
+                        { value: 9, name: '三星 9%', itemStyle: { color: '#1428a0' } },
+                        { value: 8, name: '小米 8%', itemStyle: { color: '#ff6b00' } },
+                        { value: 48, name: '其他 48%', itemStyle: { color: '#475569' } }
+                    ]
+                }]
+            });
+
+            // Price Distribution Chart
+            var pricePieChart = echarts.init(document.getElementById('pricePieChart'));
+            pricePieChart.setOption({
+                tooltip: { trigger: 'item', formatter: '{b}: {c}%' },
+                legend: { orient: 'vertical', right: '5%', top: 'center', textStyle: { color: '#94a3b8' } },
+                series: [{
+                    type: 'pie',
+                    radius: ['45%', '75%'],
+                    center: ['40%', '50%'],
+                    roseType: 'area',
+                    itemStyle: { borderRadius: 8 },
+                    data: [
+                        { value: 27.4, name: '2000元+ 高端', itemStyle: { color: '#8b5cf6' } },
+                        { value: 35, name: '1000-2000元', itemStyle: { color: '#3b82f6' } },
+                        { value: 23.1, name: '500-1000元 中端', itemStyle: { color: '#10b981' } },
+                        { value: 14.5, name: '500元以下', itemStyle: { color: '#6b7280' } }
+                    ]
+                }]
+            });
+
+            // Growth Chart
+            var growthChart = echarts.init(document.getElementById('growthChart'));
+            growthChart.setOption({
+                tooltip: { trigger: 'axis' },
+                legend: { data: ['中国腕戴设备出货量(万台)', '同比增长率(%)'], textStyle: { color: '#94a3b8' } },
+                grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: ['2023', '2024', '2025', '2026预测'],
+                    axisLine: { lineStyle: { color: '#334155' } },
+                    axisLabel: { color: '#94a3b8' }
+                },
+                yAxis: [
+                    { type: 'value', name: '出货量', axisLine: { lineStyle: { color: '#334155' } }, axisLabel: { color: '#94a3b8', formatter: '{value}万' }, splitLine: { lineStyle: { color: '#1e293b' } } },
+                    { type: 'value', name: '增长率', axisLine: { lineStyle: { color: '#334155' } }, axisLabel: { color: '#94a3b8', formatter: '{value}%' }, splitLine: { show: false } }
+                ],
+                series: [
+                    { name: '中国腕戴设备出货量(万台)', type: 'bar', data: [5800, 6120, 7390, 8500], itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#10b981' }, { offset: 1, color: '#059669' }]) }, barWidth: '50%' },
+                    { name: '同比增长率(%)', type: 'line', yAxisIndex: 1, data: [8, 5.5, 20.8, 15], itemStyle: { color: '#f59e0b' }, lineStyle: { width: 3 }, symbol: 'diamond', symbolSize: 10 }
+                ]
+            });
+
+            // Purchase Factors Chart
+            var factorChart = echarts.init(document.getElementById('factorChart'));
+            factorChart.setOption({
+                tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                grid: { left: '3%', right: '10%', bottom: '3%', containLabel: true },
+                xAxis: { type: 'value', max: 100, axisLine: { lineStyle: { color: '#334155' } }, axisLabel: { color: '#94a3b8', formatter: '{value}%' }, splitLine: { lineStyle: { color: '#1e293b' } } },
+                yAxis: {
+                    type: 'category',
+                    data: ['生态协同', '续航能力', '品牌', '功能/健康监测', '价格'].reverse(),
+                    axisLine: { lineStyle: { color: '#334155' } },
+                    axisLabel: { color: '#94a3b8' }
+                },
+                series: [{
+                    type: 'bar',
+                    data: [25, 35, 50, 75, 47.77].reverse(),
+                    itemStyle: {
+                        color: function(params) {
+                            var colors = ['#6366f1', '#8b5cf6', '#a855f7', '#d946ef', '#ec4899'];
+                            return colors[params.dataIndex];
+                        },
+                        borderRadius: [0, 6, 6, 0]
+                    },
+                    label: { show: true, position: 'right', color: '#94a3b8', formatter: '{c}%' }
+                }]
+            });
+
+            // Forecast Chart
+            var forecastChart = echarts.init(document.getElementById('forecastChart'));
+            forecastChart.setOption({
+                tooltip: { trigger: 'axis' },
+                legend: { data: ['市场规模(亿美元)'], textStyle: { color: '#94a3b8' } },
+                grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: ['2025', '2026', '2027', '2028', '2029', '2030', '2035'],
+                    axisLine: { lineStyle: { color: '#334155' } },
+                    axisLabel: { color: '#94a3b8' }
+                },
+                yAxis: { type: 'value', name: '亿美元', axisLine: { lineStyle: { color: '#334155' } }, axisLabel: { color: '#94a3b8', formatter: '{value}' }, splitLine: { lineStyle: { color: '#1e293b' } } },
+                series: [{
+                    name: '市场规模(亿美元)',
+                    type: 'line',
+                    smooth: true,
+                    data: [484, 518, 555, 595, 638, 684, 975],
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(37, 99, 235, 0.4)' },
+                            { offset: 1, color: 'rgba(37, 99, 235, 0.05)' }
+                        ])
+                    },
+                    itemStyle: { color: '#3b82f6', borderWidth: 3 },
+                    symbol: 'circle',
+                    symbolSize: 8
+                }]
+            });
+
+            // Responsive resize
+            window.addEventListener('resize', function() {
+                marketSizeChart.resize();
+                brandShareChart.resize();
+                pricePieChart.resize();
+                growthChart.resize();
+                factorChart.resize();
+                forecastChart.resize();
+            });
+
+            // Scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
